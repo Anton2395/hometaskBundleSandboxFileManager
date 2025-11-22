@@ -10,12 +10,14 @@ import UIKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
-
-
+    var mainCoordinator: MainCoordinator?
+    
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = (scene as? UIWindowScene) else { return }
         let window = UIWindow(windowScene: scene)
-        let rootNC = UINavigationController(rootViewController: ViewController())
+        let rootNC = UINavigationController()
+        mainCoordinator = MainCoordinator(navigationController: rootNC)
+        mainCoordinator?.start()
         window.rootViewController = rootNC
         window.makeKeyAndVisible()
         self.window = window
